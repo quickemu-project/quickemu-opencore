@@ -22,6 +22,8 @@ build script are written in
 https://github.com/quickemu-project/quickemu-opencore and use the
 Blue Oak Model License 1.0.0:
 https://blueoakcouncil.org/license/1.0.0
+The two Kernel/Patch sysctl-swap entries in config.plist are original
+to this repository and derive from XNU sysctl names.
 
 The licence text of each upstream component follows, taken from its
 repository at the version above.
