@@ -11,7 +11,6 @@ readonly PINS=(
     "OpenCorePkg 1.0.5 OpenCore-1.0.5-RELEASE.zip 2608743afe81001114a85b6fba6555edbc43813b82538e1f70220aeb0662d8be"
     "Lilu 1.6.8 Lilu-1.6.8-RELEASE.zip 426dcab73061231f1578afb63059bdc72ab24994204906f030f70e65f769f962"
     "WhateverGreen 1.6.7 WhateverGreen-1.6.7-RELEASE.zip 16834950b2fcebd2dcdc202067a3c82303805001dc743b5b49be18b49f967dc7"
-    "AppleALC 1.9.0 AppleALC-1.9.0-RELEASE.zip 3847dbbf5d4db0b794790e12a428457fd58bea2fff4f147126c1cb1798d5b1e0"
     "CryptexFixup 1.0.1 CryptexFixup-1.0.1-RELEASE.zip a897009452bbc969c709e0d1edfc00fbf6207249e4df80bd457ce31cf0882913"
 )
 
@@ -44,7 +43,7 @@ for dsl in acpi/*.dsl; do
     iasl -p "${ESP}/OC/ACPI/${table}" "${dsl}" >/dev/null
 done
 
-for kext in Lilu WhateverGreen AppleALC CryptexFixup; do
+for kext in Lilu WhateverGreen CryptexFixup; do
     cp -R "${BUILD}/src/${kext}/${kext}.kext" "${ESP}/OC/Kexts/"
 done
 cp -R kexts/*.kext "${ESP}/OC/Kexts/"

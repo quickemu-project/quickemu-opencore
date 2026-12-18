@@ -15,7 +15,7 @@ The build needs no root. It writes `build/OpenCore.qcow2`, `build/OpenCore.qcow2
 The image is a 150 MiB GPT disk with one FAT16 EFI partition. It contains:
 
 - OpenCorePkg 1.0.5: `OpenCore.efi`, `BOOTx64.efi`, the `OpenRuntime`, `OpenHfsPlus`, `OpenPartitionDxe` and `ResetNvramEntry` drivers, and `OpenShell.efi`.
-- Lilu 1.6.8, WhateverGreen 1.6.7, AppleALC 1.9.0 and CryptexFixup 1.0.1.
+- Lilu 1.6.8, WhateverGreen 1.6.7 and CryptexFixup 1.0.1.
 - From this repository: [`config.plist`](config.plist), the ACPI tables in [`acpi/`](acpi) and the code-free kexts in [`kexts/`](kexts).
 
 The build downloads each upstream release from GitHub and checks it against the SHA-256 in [`just/project/build.sh`](just/project/build.sh).
