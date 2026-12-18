@@ -8,10 +8,9 @@ readonly RAW="${BUILD}/OpenCore.raw"
 
 # Each pin is: repository, version, file, SHA-256.
 readonly PINS=(
-    "OpenCorePkg 1.0.5 OpenCore-1.0.5-RELEASE.zip 2608743afe81001114a85b6fba6555edbc43813b82538e1f70220aeb0662d8be"
-    "Lilu 1.6.8 Lilu-1.6.8-RELEASE.zip 426dcab73061231f1578afb63059bdc72ab24994204906f030f70e65f769f962"
-    "WhateverGreen 1.6.7 WhateverGreen-1.6.7-RELEASE.zip 16834950b2fcebd2dcdc202067a3c82303805001dc743b5b49be18b49f967dc7"
-    "CryptexFixup 1.0.1 CryptexFixup-1.0.1-RELEASE.zip a897009452bbc969c709e0d1edfc00fbf6207249e4df80bd457ce31cf0882913"
+    "OpenCorePkg 1.0.8 OpenCore-1.0.8-RELEASE.zip 2011e8b7216ecb2645d97ea710df965947edd406846e92050b9bc4190be6d27b"
+    "Lilu 1.7.2 Lilu-1.7.2-RELEASE.zip 53967d7dcfaab01023a33df2e969a89522f13d6654a6a56ac4711b62dabf3ab8"
+    "WhateverGreen 1.7.1 WhateverGreen-1.7.1-RELEASE.zip 1bfdd2d40290ecce237606db121cbc01d7041179f03394bd59660a2ed52e5c95"
 )
 
 rm -rf "${BUILD}/src" "${BUILD}/esp" "${RAW}"
@@ -43,7 +42,7 @@ for dsl in acpi/*.dsl; do
     iasl -p "${ESP}/OC/ACPI/${table}" "${dsl}" >/dev/null
 done
 
-for kext in Lilu WhateverGreen CryptexFixup; do
+for kext in Lilu WhateverGreen; do
     cp -R "${BUILD}/src/${kext}/${kext}.kext" "${ESP}/OC/Kexts/"
 done
 cp -R kexts/*.kext "${ESP}/OC/Kexts/"
