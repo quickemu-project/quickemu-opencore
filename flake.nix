@@ -51,9 +51,15 @@
             packages =
               with pkgs;
               [
+                acpica-tools
                 actionlint
+                curl
                 gh
                 just
+                mtools
+                qemu-utils
+                unzip
+                util-linux
               ]
               ++ import ./nix/loader.nix { inherit pkgs; };
           };
