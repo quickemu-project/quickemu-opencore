@@ -24,7 +24,8 @@ use the OpenCorePkg licence below. The other ACPI tables,
 MCEReporterDisabler.kext, USBPorts.kext, AGPMInjector.kext and the
 build script are written in
 https://github.com/quickemu-project/quickemu-opencore and use the
-Blue Oak Model License 1.0.0.
+Blue Oak Model License 1.0.0:
+https://blueoakcouncil.org/license/1.0.0
 
 The licence text of each upstream component follows, taken from its
 repository at the version above.
