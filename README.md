@@ -2,7 +2,7 @@
 
 The OpenCore boot image that [Quickemu](https://github.com/quickemu-project/quickemu) uses to boot macOS virtual machines.
 
-This repository builds the image from upstream [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) releases with a configuration that Quickemu controls. `quickget` pins v0.5.0, which carries verified Cuprum kits separately from the extensions that OpenCore loads.
+This repository builds the image from upstream [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) releases with a configuration that Quickemu controls. The image carries Cuprum graphics kits separately from the extensions that OpenCore loads.
 
 ## Build
 
@@ -19,7 +19,11 @@ The image is a 150 MiB GPT disk with one FAT16 EFI partition. It contains:
 - [Cuprum](https://github.com/quickemu-project/cuprum) graphics archives under `/Cuprum/` for targets `10.15`, `11.0`, `12.0` and `13.0`, with the matching source, licence, notice and checksums.
 - From this repository: [`config.plist`](config.plist), the ACPI tables in [`acpi/`](acpi) and the code-free kexts in [`kexts/`](kexts).
 
-The build checks upstream releases and Cuprum graphics archives against the SHA-256 hashes in [`just/project/build.sh`](just/project/build.sh). After the Cuprum artefacts expire, follow [`NOTICES.txt`](NOTICES.txt) to restore the build cache from the release image.
+Version 0.5.1 updates the kits for experimental [installation before the first login](https://github.com/quickemu-project/cuprum/blob/86472c4af1dac36baac7944b9342e095316dbc72/docs/INSTALL.md#install-before-the-first-login). OpenCore does not install them.
+
+Unlike v0.5.0, the immutable [v0.5.1 release tag](https://github.com/quickemu-project/quickemu-opencore/tree/v0.5.1/kits) includes the four Cuprum kits and matching source in `kits/`. The development branch keeps no copies. When the files are absent, the build reuses `build/cache/Cuprum/` or downloads the archives from the tag.
+
+The build checks local, cached and downloaded archives against the SHA-256 hashes in [`just/project/build.sh`](just/project/build.sh).
 
 ## Licence
 
