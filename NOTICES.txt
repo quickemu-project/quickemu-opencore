@@ -13,6 +13,33 @@ The image contains these upstream components, unmodified:
   https://github.com/acidanthera/WhateverGreen/releases/tag/1.7.1
 - EDK II, for code inside the OpenCorePkg binaries and OpenShell.efi.
   https://github.com/tianocore/edk2
+- Cuprum graphics kits for x86_64 macOS 10.15, 11.0, 12.0 and 13.0.
+  https://github.com/quickemu-project/cuprum/actions/runs/51529245115
+  https://github.com/quickemu-project/cuprum/tree/263f3b5a3d757a73ca256c7a5e1e11cbb4b6a5eb
+
+The kits are archives under /Cuprum, not active OpenCore extensions.
+/Cuprum also contains the matching Cuprum source archive, GPL-3.0-only
+licence (LICENSE), NOTICE and SHA256SUMS. Each kit includes the Mesa
+and Venus licences in licenses/ and the LGPL-3.0-or-later translator
+notices and licences in CuprumMetal.bundle/Contents/Resources.
+The source archive includes the build scripts and patches for:
+
+- Mesa 25.0.7: https://archive.mesa3d.org/mesa-25.0.7.tar.xz
+- NullMoth shader translator and wrapper, based on metal2vulkan by
+  Anees Iqbal:
+  https://github.com/nullmoth/nvidia-macos-driver/tree/87e524ab36f12d17c04626d6cf7fc3bde1cc63e4/translator
+
+The Cuprum build artefacts expire on 24 March 2027. To rebuild after
+expiry, copy /Cuprum from this release into an empty build/cache/Cuprum
+directory. Run these commands in the OpenCore repository's Nix shell:
+
+    mkdir -p build/cache
+    qemu-img convert -f qcow2 -O raw OpenCore.qcow2 build/release.raw
+    mcopy -s -i build/release.raw@@1M ::/Cuprum build/cache/
+    just build
+
+The build checks cached archives against the pins in just/project/build.sh,
+not against the copy of SHA256SUMS on the writable partition.
 
 config.plist and SSDT-EC.dsl derive from OpenCorePkg 1.0.5
 (Docs/Sample.plist and Docs/AcpiSamples/Source/SSDT-EC-USBX.dsl) and
@@ -25,8 +52,7 @@ https://blueoakcouncil.org/license/1.0.0
 The two Kernel/Patch sysctl-swap entries in config.plist are original
 to this repository and derive from XNU sysctl names.
 
-The licence text of each upstream component follows, taken from its
-repository at the version above.
+The OpenCorePkg, Lilu, WhateverGreen and EDK II licences follow.
 
 ------------------------------------------------------------------------
 OpenCorePkg (LICENSE.txt, BSD-3-Clause)
