@@ -19,9 +19,9 @@ The image is a 150 MiB GPT disk with one FAT16 EFI partition. It contains:
 - [Cuprum](https://github.com/quickemu-project/cuprum) graphics archives under `/Cuprum/` for targets `10.15`, `11.0`, `12.0` and `13.0`, with the matching source, licence, notice and checksums.
 - From this repository: [`config.plist`](config.plist), the ACPI tables in [`acpi/`](acpi) and the code-free kexts in [`kexts/`](kexts).
 
-Version 0.5.1 updates the kits for experimental [installation before the first login](https://github.com/quickemu-project/cuprum/blob/86472c4af1dac36baac7944b9342e095316dbc72/docs/INSTALL.md#install-before-the-first-login). OpenCore does not install them.
+Version 0.5.2 carries [Cuprum v0.1.0](https://github.com/quickemu-project/cuprum/releases/tag/v0.1.0) for experimental [installation before the first login](https://github.com/quickemu-project/cuprum/blob/v0.1.0/docs/INSTALL.md#install-before-the-first-login). OpenCore does not install the driver. Automatic installation needs a Quickemu build that recognises this image and its kit checksums.
 
-Unlike v0.5.0, the immutable [v0.5.1 release tag](https://github.com/quickemu-project/quickemu-opencore/tree/v0.5.1/kits) includes the four Cuprum kits and matching source in `kits/`. The development branch keeps no copies. When the files are absent, the build reuses `build/cache/Cuprum/` or downloads the archives from the tag.
+The build uses the four graphics archives and matching source from the Cuprum release. It checks `kits/` and `build/cache/Cuprum/` before downloading missing archives.
 
 The build checks local, cached and downloaded archives against the SHA-256 hashes in [`just/project/build.sh`](just/project/build.sh).
 
