@@ -6,7 +6,7 @@ readonly BUILD=build
 readonly ESP="${BUILD}/esp/EFI"
 readonly RAW="${BUILD}/OpenCore.raw"
 readonly CUPRUM="${BUILD}/esp/Cuprum"
-readonly REVISION=86472c4af1dac36baac7944b9342e095316dbc72
+readonly REVISION=043fd99d7e41abc53185823651d34cb8c2899ccf
 readonly KIT="Cuprum-graphics-${REVISION}.tar.gz"
 readonly SOURCE="Cuprum-source-${REVISION}.tar.gz"
 
@@ -17,12 +17,12 @@ readonly PINS=(
     "WhateverGreen 1.7.1 WhateverGreen-1.7.1-RELEASE.zip 1bfdd2d40290ecce237606db121cbc01d7041179f03394bd59660a2ed52e5c95"
 )
 
-# Cuprum run 51647992034: macOS target, kit SHA-256.
+# Cuprum v0.1.0, Graphics run 52175589913: macOS target, kit SHA-256.
 readonly GRAPHICS=(
-    "10.15 6c60cde14887646b5c16fb439d61a0a91e31ba1b978d14d6e5537bd1ef018bd8"
-    "11.0 a0065b8bed82763198449551e351341303f131dee65bb806ee65d1e3ec6050e6"
-    "12.0 9f093da112e3bc19e14d12938a938dff762ab80f0fcdf8211d1cf781338f4a89"
-    "13.0 d16fcf27fb858fbdda5d780b0beded12bbce9e44efa605e700fef0017a2096a2"
+    "10.15 45919474521b5fda30be8db3f90b900286620100fce8a02f6d9de2d1214fba56"
+    "11.0 96ac42c5b672974949cbf837f55f8605a53962dd979fade97206ffcbcada71a2"
+    "12.0 78031349af4fa42793f5ec6833b3639d9f8907bf5e18d0e5ec81ce4b4b1acf56"
+    "13.0 2b9a78f32bd676119208c7fda22e4588d35842091135f7d21a3f1c390b4b96e9"
 )
 
 fetch() {
@@ -46,7 +46,7 @@ stage_cuprum() {
             mv "${archive}.part" "${archive}"
         fi
     fi
-    fetch "${archive}" "${sha}" "https://raw.githubusercontent.com/quickemu-project/quickemu-opencore/v0.5.1/kits/${file}"
+    fetch "${archive}" "${sha}" "https://github.com/quickemu-project/cuprum/releases/download/v0.1.0/${file}"
     cp "${archive}" "${CUPRUM}/${path}"
     echo "${sha}  ${CUPRUM}/${path}" | sha256sum --check --quiet
 }
@@ -61,7 +61,7 @@ for pin in "${PINS[@]}"; do
     unzip -q "${archive}" -d "${BUILD}/src/${repo}"
 done
 
-stage_cuprum "${SOURCE}" 4f22a511bd70e27fbca24d51bdaa1e2d22f9c5e85f5a0d0ad04f7920dfa52fb9 "${SOURCE}"
+stage_cuprum "${SOURCE}" 0003dbd24cfb4cb348cfe3e89735664e0cd98caf1d8100f87cca08ad632bec0b "${SOURCE}"
 tar -xOzf "${CUPRUM}/${SOURCE}" "cuprum-${REVISION}/LICENSE" >"${CUPRUM}/LICENSE"
 tar -xOzf "${CUPRUM}/${SOURCE}" "cuprum-${REVISION}/packaging/NOTICE" >"${CUPRUM}/NOTICE"
 

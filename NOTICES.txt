@@ -13,9 +13,9 @@ The image contains these upstream components, unmodified:
   https://github.com/acidanthera/WhateverGreen/releases/tag/1.7.1
 - EDK II, for code inside the OpenCorePkg binaries and OpenShell.efi.
   https://github.com/tianocore/edk2
-- Cuprum graphics kits for x86_64 macOS 10.15, 11.0, 12.0 and 13.0.
-  https://github.com/quickemu-project/cuprum/actions/runs/51647992034
-  https://github.com/quickemu-project/cuprum/tree/86472c4af1dac36baac7944b9342e095316dbc72
+- Cuprum v0.1.0 graphics kits for x86_64 macOS 10.15, 11.0, 12.0 and 13.0.
+  https://github.com/quickemu-project/cuprum/actions/runs/52175589913
+  https://github.com/quickemu-project/cuprum/tree/043fd99d7e41abc53185823651d34cb8c2899ccf
 
 The kits are archives under /Cuprum, not active OpenCore extensions.
 /Cuprum also contains the matching Cuprum source archive, GPL-3.0-only
@@ -29,8 +29,8 @@ The source archive includes the build scripts and patches for:
   Anees Iqbal:
   https://github.com/nullmoth/nvidia-macos-driver/tree/87e524ab36f12d17c04626d6cf7fc3bde1cc63e4/translator
 
-The v0.5.1 tag includes the four kits and matching source:
-https://github.com/quickemu-project/quickemu-opencore/tree/v0.5.1/kits
+The Cuprum v0.1.0 release includes the four kits and matching source:
+https://github.com/quickemu-project/cuprum/releases/tag/v0.1.0
 The build checks each archive against the SHA-256 hashes in
 just/project/build.sh, not against SHA256SUMS on the writable partition.
 
